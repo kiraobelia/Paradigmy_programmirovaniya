@@ -1,0 +1,27 @@
+"""Демонстрация состояния гонки при отсутствии Lock и расширении окна с sleep."""
+
+from concurrent.futures import ThreadPoolExecutor
+from time import sleep
+
+
+def main() -> None:
+    """Показывает возможный сбой инварианта без синхронизации."""
+    remaining = 5
+
+    def register_unsafe(student: int) -> tuple[int, bool]:
+        nonlocal remaining
+        if remaining == 0:
+            return student, False
+        sleep(0.001)  # Учебное расширение окна гонки, не способ исправления
+        remaining -= 1
+        return student, True
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        results = list(executor.map(register_unsafe, range(20)))
+
+    accepted = sum(1 for _, success in results if success)
+    print("Без Lock — зарегистрировано:", accepted, "| осталось мест:", remaining)
+
+
+if _name_ == "_main_":
+    main()
