@@ -1,0 +1,9 @@
+_pycache_/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.idea/
+.vscode/
+*.pdf
